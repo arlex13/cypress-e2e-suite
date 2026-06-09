@@ -12,6 +12,32 @@ y **pruebas de API REST**, organizada por feature. Las pruebas E2E corren contra
 
 ![Demo de ejecución de Cypress](docs/demo.gif)
 
+## Diagramas
+
+### Organización de la suite por feature
+
+```mermaid
+flowchart TD
+    SUITE["cypress-e2e-suite"]
+    SUITE --> E2E["Tests E2E<br/>(Sauce Demo)"]
+    SUITE --> API["Tests API<br/>(ExpandTesting)"]
+    E2E --> AUTH["auth/<br/>login · validación"]
+    E2E --> INV["inventory/<br/>listado · orden · detalle"]
+    E2E --> CART["cart/<br/>añadir · checkout · eliminar"]
+    API --> NOTES["notes-api/<br/>health · registro · login"]
+```
+
+### Flujo de un test E2E
+
+```mermaid
+flowchart LR
+    TEST["Test spec"] --> CMD["cy.login()<br/>comando custom"]
+    CMD --> APP["Sauce Demo<br/>(app pública)"]
+    APP --> ASSERT{"Aserción"}
+    ASSERT -->|cumple| PASS["✓ Pasa"]
+    ASSERT -->|no cumple| FAIL["✗ Falla"]
+```
+
 ## Stack
 
 ![Cypress](https://img.shields.io/badge/Cypress-17202C?style=flat&logo=cypress&logoColor=white)
