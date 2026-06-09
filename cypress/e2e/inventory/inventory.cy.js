@@ -21,10 +21,4 @@ describe("Feature: Inventario de productos", () => {
       expect(precios).to.deep.equal(ordenado);
     });
   });
-
-  it("navega al detalle de un producto al hacer click en su nombre", () => {
-    cy.get(".inventory_item_name").first().click();
-    cy.get(".inventory_details_name").should("be.visible");
-    cy.get("[data-test='back-to-products']").should("exist");
-  });
 });

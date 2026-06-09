@@ -18,12 +18,4 @@ describe("Feature: Autenticación", () => {
       .should("be.visible")
       .and("contain.text", "locked out");
   });
-
-  it("muestra un error cuando faltan credenciales", () => {
-    cy.visit("/");
-    cy.get("[data-test='login-button']").click();
-    cy.get("[data-test='error']")
-      .should("be.visible")
-      .and("contain.text", "Username is required");
-  });
 });

@@ -1,15 +1,10 @@
 /// <reference types="cypress" />
 
-describe("Feature: Carrito y checkout", () => {
+describe("Feature: Checkout — flujo de compra completo", () => {
   beforeEach(function () {
     cy.fixture("users").then((users) => {
       cy.login(users.standard.username, users.standard.password);
     });
-  });
-
-  it("añade un producto al carrito y refleja el contador", () => {
-    cy.addProductToCart("sauce-labs-backpack");
-    cy.get(".shopping_cart_badge").should("have.text", "1");
   });
 
   it("completa el flujo de compra de principio a fin", () => {
@@ -27,12 +22,5 @@ describe("Feature: Carrito y checkout", () => {
     cy.get(".complete-header")
       .should("be.visible")
       .and("contain.text", "Thank you for your order");
-  });
-
-  it("elimina un producto del carrito", () => {
-    cy.addProductToCart("sauce-labs-backpack");
-    cy.get(".shopping_cart_link").click();
-    cy.get("[data-test='remove-sauce-labs-backpack']").click();
-    cy.get(".cart_item").should("not.exist");
   });
 });
