@@ -1,0 +1,17 @@
+{
+  "name": "cypress-e2e-suite",
+  "version": "1.0.0",
+  "description": "E2E and API test automation suite built with Cypress, organized by feature.",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:e2e": "cypress run --spec 'cypress/e2e/auth/**,cypress/e2e/inventory/**,cypress/e2e/cart/**'",
+    "cy:api": "cypress run --spec 'cypress/e2e/api/**'"
+  },
+  "keywords": ["cypress", "e2e", "api-testing", "qa", "automation"],
+  "author": "Wilson Alexander Caal Pacay",
+  "license": "MIT",
+  "devDependencies": {
+    "cypress": "^13.13.0"
+  }
+}
